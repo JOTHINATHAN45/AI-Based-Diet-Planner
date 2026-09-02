@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Database Explorer | AI Diet Planner</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Compiled Stylesheet -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-background min-h-screen pb-12">
+
+    <!-- Global Navigation -->
+    <div id="navbar-placeholder"></div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        
+        <!-- Header & Search -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Food Database</h1>
+                <p class="text-slate-500 text-sm mt-1">Search food nutrition items or save favorites to customize your planner</p>
+            </div>
+            
+            <div class="relative max-w-md w-full">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                    🔍
+                </span>
+                <input type="text" id="food-search-input"
+                       class="w-full pl-9 pr-4 py-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm text-slate-800 bg-white"
+                       placeholder="Search food by name...">
+            </div>
+        </div>
+
+        <!-- Food Cards Grid -->
+        <div id="food-cards-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Cards Injected Dynamically -->
+            <div class="col-span-full text-center py-12 text-slate-400 font-semibold text-sm">
+                Loading database foods...
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div id="pagination-container"></div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/food-db.js"></script>
+</body>
+</html>

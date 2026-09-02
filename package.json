@@ -1,0 +1,13 @@
+{
+  "name": "ai-diet-planner-frontend",
+  "version": "1.0.0",
+  "description": "Tailwind CSS compilation setup for AI-Based Diet Planner",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "tailwindcss -i ./frontend/css/input.css -o ./frontend/css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./frontend/css/input.css -o ./frontend/css/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.1"
+  }
+}

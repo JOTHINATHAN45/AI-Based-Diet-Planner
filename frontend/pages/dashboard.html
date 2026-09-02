@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AI Diet Planner</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Compiled Stylesheet -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="bg-background min-h-screen pb-12">
+
+    <!-- Global Navigation -->
+    <div id="navbar-placeholder"></div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        
+        <!-- Welcome Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800 tracking-tight">Today's Nutrition Summary</h1>
+                <p class="text-slate-500 text-sm mt-1">Track your progress and stick to your daily targets</p>
+            </div>
+            <div class="inline-flex items-center px-4 py-2 bg-white rounded-xl shadow-sm border border-slate-100 font-semibold text-slate-700 text-sm gap-2">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <span id="current-date-display">Today</span>
+            </div>
+        </div>
+
+        <!-- Call-to-action for incomplete profile -->
+        <div id="incomplete-profile-warning" class="w-full bg-amber-50 border border-amber-200 rounded-2xl p-6 text-center max-w-2xl mx-auto hidden shadow-sm">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-amber-100 text-amber-600 mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+            </div>
+            <h2 class="text-xl font-bold text-slate-800">Set Up Your Health Profile</h2>
+            <p class="text-slate-600 text-sm mt-2 mb-6">Complete your physical profile details to generate personalized calorie targets, BMR/TDEE calculations, and dietary recommendations.</p>
+            <a href="profile.html" class="inline-flex items-center justify-center px-6 py-3 bg-primary hover:bg-secondary text-white font-semibold rounded-lg shadow transition-all transform active:scale-95">
+                Complete Health Profile →
+            </a>
+        </div>
+
+        <!-- Main Dashboard Content Grid -->
+        <div id="dashboard-main-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8 hidden">
+            
+            <!-- Left Side: Stats and Calorie Progress -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <!-- Calorie progress card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 glass-card">
+                    <h3 class="font-bold text-slate-800 text-lg mb-4 flex items-center gap-2">
+                        <span>🔥</span> Calorie Budget Progress
+                    </h3>
+                    <div class="flex justify-between items-end mb-2">
+                        <span id="calorie-target-text" class="text-xl font-bold text-slate-800">0 kcal / 2000 kcal</span>
+                        <span id="calorie-percent" class="text-sm font-extrabold text-primary">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden mb-4">
+                        <div id="calorie-progress-bar" class="bg-primary h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p class="text-xs text-slate-500">Ticking off meal items in the list below updates your daily calorie progress.</p>
+                </div>
+
+                <!-- Recommended Meals card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                            <span>🥗</span> Recommended Meals for Today
+                        </h3>
+                        <a href="meals.html" class="text-xs font-semibold text-primary hover:underline">Manage Meal Plan & Swaps →</a>
+                    </div>
+                    <div id="meal-summary-container" class="space-y-4">
+                        <!-- Meal cards injected dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Health Profile Standalone Stats + Water + Links -->
+            <div class="space-y-8">
+                
+                <!-- Physical Profile Stats Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <h3 class="font-bold text-slate-800 text-lg mb-6 flex items-center gap-2">
+                        <span>📋</span> Health & Targets
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 text-center">
+                            <span class="text-slate-500 text-xs block">BMI (Body Mass Index)</span>
+                            <span id="stat-bmi" class="text-xl font-bold text-slate-800 block mt-1">--</span>
+                            <span id="stat-bmi-category" class="text-xs font-bold text-green-600 block mt-0.5">--</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 text-center flex flex-col justify-center">
+                            <span class="text-slate-500 text-xs block">Goal</span>
+                            <span id="stat-goal" class="text-sm font-extrabold text-slate-800 mt-1 uppercase tracking-wider">--</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 text-center">
+                            <span class="text-slate-500 text-xs block">BMR (Basal Metabolic)</span>
+                            <span id="stat-bmr" class="text-sm font-bold text-slate-800 block mt-1.5">--</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 text-center">
+                            <span class="text-slate-500 text-xs block">TDEE (Total Burn)</span>
+                            <span id="stat-tdee" class="text-sm font-bold text-slate-800 block mt-1.5">--</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 border-t border-slate-100 pt-4 flex justify-between items-center">
+                        <span class="text-xs text-slate-500">Diet target (kcal/day):</span>
+                        <span id="stat-target" class="text-sm font-extrabold text-primary">--</span>
+                    </div>
+                </div>
+
+                <!-- Water Tracker Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 glass-card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                            <span>💧</span> Water Log
+                        </h3>
+                        <button onclick="updateWaterTarget()" class="text-xs font-semibold text-slate-500 hover:text-primary">Set target</button>
+                    </div>
+                    <div class="flex justify-between items-end mb-2">
+                        <span id="water-progress-text" class="text-xl font-bold text-slate-800">0 ml / 2000 ml</span>
+                        <span id="water-percent" class="text-sm font-extrabold text-blue-600">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden mb-6">
+                        <div id="water-progress-bar" class="bg-blue-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="addWater(250)" class="bg-blue-50 hover:bg-blue-100 text-blue-600 font-semibold py-2 rounded-lg text-xs transition-colors border border-blue-100">
+                            +250 ml
+                        </button>
+                        <button onclick="addWater(500)" class="bg-blue-50 hover:bg-blue-100 text-blue-600 font-semibold py-2 rounded-lg text-xs transition-colors border border-blue-100">
+                            +500 ml
+                        </button>
+                        <button onclick="addWater(750)" class="bg-blue-50 hover:bg-blue-100 text-blue-600 font-semibold py-2 rounded-lg text-xs transition-colors border border-blue-100">
+                            +750 ml
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick links navigation panel -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                    <h3 class="font-bold text-slate-800 text-lg mb-4">Quick Actions</h3>
+                    <div class="flex flex-col gap-2.5">
+                        <a href="profile.html" class="flex items-center gap-3 p-3 bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl text-sm font-semibold text-slate-700 border border-slate-100">
+                            <span>👤</span> Edit Health Profile
+                        </a>
+                        <a href="meals.html" class="flex items-center gap-3 p-3 bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl text-sm font-semibold text-slate-700 border border-slate-100">
+                            <span>🍎</span> Open Meal Planner
+                        </a>
+                        <a href="progress.html" class="flex items-center gap-3 p-3 bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl text-sm font-semibold text-slate-700 border border-slate-100">
+                            <span>📈</span> Track Weight & BMI
+                        </a>
+                        <a href="food-db.html" class="flex items-center gap-3 p-3 bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl text-sm font-semibold text-slate-700 border border-slate-100">
+                            <span>🔍</span> Search Food Database
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/dashboard.js"></script>
+    <script>
+        // Set formatted current date in display card
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date-display').innerText = new Date().toLocaleDateString('en-US', options);
+    </script>
+</body>
+</html>
